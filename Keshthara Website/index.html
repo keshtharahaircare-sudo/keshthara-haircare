@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SRYSH Keshthara Hair Care</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+/>
+
+
+</head>
+<body>
+
+  <!-- TOP ROLLING STRIP -->
+  <div class="top-strip">
+    <marquee>
+      🚚 We Deliver Across India &nbsp;&nbsp;|&nbsp;&nbsp;
+      🌿 100% Ayurvedic & Herbal &nbsp;&nbsp;|&nbsp;&nbsp;
+      ⭐ South India’s Trusted Hair Care Brand | Keshthara Hair Oil & Gel
+    </marquee>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+  <div class="nav-container">
+
+    <!-- LOGO -->
+    <div class="brand">
+      <img src="img/logo.jpg" alt="Keshthara Logo">
+      <h1>SRYSH KESHTHARA HAIR CARE</h1>
+    </div>
+
+    <!-- MENU -->
+    <nav class="nav-menu">
+  <a href="#best-products">Shop</a>
+  <a href="javascript:void(0)" onclick="openHairTest()">Hair Test</a>
+  <a href="#brand-videos">Media</a>
+  <a href="blogs/products-blog.html">Blog</a>
+</nav>
+
+
+    <!-- ICONS -->
+    <div class="nav-icons">
+  <input type="text" placeholder="Search" class="search-box">
+
+  <!-- WISHLIST -->
+  <span class="icon" onclick="openWishlist()">
+    ❤️ <span id="wishlistCount">0</span>
+  </span>
+
+  <!-- CART -->
+  <span class="icon" onclick="openCart()">
+    🛒 <span id="cartCount">0</span>
+  </span>
+
+  <!-- LOGIN -->
+  <span id="profileIcon" onclick="handleProfileClick()">👤</span>
+
+
+  <div id="profileMenu" class="hidden">
+    <p id="profileName"></p>
+
+    <button onclick="openOrders()">My Orders</button>
+    <button onclick="openWishlist()">Wishlist</button>
+    <button onclick="logoutUser()">Logout</button>
+  </div>
+
+
+</div>
+<!-- LOGOUT (visible only after login) -->
+<span class="icon hidden" id="logoutBtn" onclick="logoutUser()">🚪 Logout</span>
+
+
+  </div>
+</header>
+<!-- HERO VIDEO SECTION -->
+<section class="hero-video">
+  <video autoplay muted loop playsinline>
+    <source src="videos/hero.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <div class="hero-content">
+    <h2>Pure Ayurvedic Care for Healthy Hair</h2>
+    <p>Trusted by thousands across India</p>
+    <button onclick="openHairTest()">Take the Hair Test</button>
+  </div>
+</section>
+<!-- BLOG CTA SECTION -->
+<section class="blog-cta">
+  <div class="blog-cta-content">
+    <h2>Know Your Hair Care Better 🌿</h2>
+    <p>
+      Learn about our Hair Oil, Gel and Shampoo –
+      ingredients, benefits and how to use them correctly.
+    </p>
+    <a href="blogs/products-blog.html" class="blog-btn">
+  Read Product Guide →
+</a>
+
+  </div>
+</section>
+
+
+
+<!-- OFFER BANNER -->
+<section class="offer-banner">
+  <div class="offer-content">
+    <span class="offer-badge">LIMITED TIME</span>
+    <h1>SALE ENDS TONIGHT</h1>
+    <p>
+      Flat <strong>50% OFF</strong> on Premium Ayurvedic Hair Care  
+      <br>Free Delivery Across India
+    </p>
+  <button onclick="scrollToShop()">Shop Now</button>
+  </div>
+</section>
+
+
+
+<!-- PRODUCTS SECTION -->
+<section id="best-products" class="products">
+  <h2 class="section-title">Best Selling Products</h2>
+
+  <div class="product-grid">
+
+    <!-- PRODUCT 1 -->
+    <div class="product-card">
+      <span class="wishlist-heart"
+onclick="toggleWishlist('Keshthara Hair Oil', 799, this)">♡</span>
+      <img src="img/oil.jpg" alt="Keshthara Hair Oil">
+      <h3>Keshthara Herbal Hair Oil</h3>
+      <p class="price">
+        <span class="mrp">₹1500</span>
+        <span class="offer">₹799</span>
+      </p>
+      <button onclick="secureAddToCart(1)">
+
+  Add to Cart
+</button>
+
+    </div>
+
+    <!-- PRODUCT 2 -->
+    <div class="product-card">
+      <span class="wishlist-heart"
+onclick="toggleWishlist('Keshthara Hair Gel', 799, this)">♡</span>
+      <img src="img/gel.jpg" alt="Keshthara Hair Gel">
+      <h3>Keshthara Herbal Hair Gel</h3>
+      <p class="price">
+        <span class="mrp">₹1500</span>
+        <span class="offer">₹799</span>
+      </p>
+      <button onclick="secureAddToCart(2)">
+  Add to Cart
+</button>
+
+    </div>
+
+    <!-- ALMOND SHAMPOO SINGLE -->
+<div class="product-card">
+  <span class="wishlist-heart"
+onclick="toggleWishlist('Keshthara Almond Shampoo', 399, this)">♡</span>
+
+  <img src="img/shampoo.jpeg" alt="Keshthara Almond Shampoo">
+  <h3>Keshthara Almond Shampoo</h3>
+  <p class="price">
+    <span class="mrp">₹699</span>
+    <span class="offer">₹399</span>
+  </p>
+<button onclick="secureAddToCart(3)">  Add to Cart
+</button>
+
+</div>
+
+    <!-- COMBO PRODUCT -->
+    <div class="product-card combo">
+      <span class="wishlist-heart"
+onclick="toggleWishlist('Oil + Gel Combo', 1399, this)">♡</span>
+
+      <img src="img/combo.jpg" alt="Oil Gel Combo">
+      <h3>Oil + Gel Combo</h3>
+      <p class="price">
+        <span class="mrp">₹3000</span>
+        <span class="offer">₹1399</span>
+      </p>
+<button onclick="secureAddToCart(4)">  Add to Cart
+</button>
+
+    </div>
+    <!-- HAIR OIL 2 COMBO -->
+<div class="product-card combo">
+  <span class="wishlist-heart"
+onclick="toggleWishlist('Keshthara Hair Oil – 2 Combo', 1399, this)">♡</span>
+
+  <img src="img/oil2.jpg" alt="Hair Oil 2 Combo">
+  <h3>Keshthara Hair Oil – 2 Combo</h3>
+  <p class="price">
+    <span class="mrp">₹3000</span>
+    <span class="offer">₹1399</span>
+  </p>
+<button onclick="secureAddToCart(5)">  Add to Cart
+</button>
+
+</div>
+
+<!-- HAIR GEL 2 COMBO -->
+<div class="product-card combo">
+  <span class="wishlist-heart"
+onclick="toggleWishlist('Keshthara Hair Gel – 2 Combo', 1399, this)">♡</span>
+
+  <img src="img/gel2.jpg" alt="Hair Gel 2 Combo">
+  <h3>Keshthara Hair Gel – 2 Combo</h3>
+  <p class="price">
+    <span class="mrp">₹3000</span>
+    <span class="offer">₹1399</span>
+  </p>
+<button onclick="secureAddToCart(6)">  Add to Cart
+</button>
+
+</div>
+
+
+
+<!-- SHAMPOO 2 COMBO -->
+<div class="product-card combo">
+  <span class="wishlist-heart"
+onclick="toggleWishlist('Almond Shampoo – 2 Combo', 699, this)">♡</span>
+
+  <img src="img/shampoo2.jpg" alt="Shampoo 2 Combo">
+  <h3>Almond Shampoo – 2 Combo</h3>
+  <p class="price">
+    <span class="mrp">₹999</span>
+    <span class="offer">₹699</span>
+  </p>
+<button onclick="secureAddToCart(7)">  Add to Cart
+</button>
+
+</div>
+
+<!-- SHAMPOO + GEL + OIL -->
+<div class="product-card combo">
+  <span class="wishlist-heart"
+onclick="toggleWishlist('Shampoo + Gel + Oil Combo', 1799, this)">♡</span>
+
+  <img src="img/shampoo-gel-oil.jpg" alt="Shampoo Gel Oil Combo">
+  <h3>Shampoo + Gel + Oil Combo</h3>
+  <p class="price">
+    <span class="mrp">₹2500</span>
+    <span class="offer">₹1799</span>
+  </p>
+<button onclick="secureAddToCart(8)">  Add to Cart
+</button>
+
+</div>
+
+<!-- SHAMPOO + OIL -->
+<div class="product-card combo">
+  <span class="wishlist-heart"
+onclick="toggleWishlist('Shampoo + Oil Combo', 1099, this)">♡</span>
+
+  <img src="img/shampoo-oil.jpg" alt="Shampoo Oil Combo">
+  <h3>Shampoo + Oil Combo</h3>
+  <p class="price">
+    <span class="mrp">₹1800</span>
+    <span class="offer">₹1099</span>
+  </p>
+<button onclick="secureAddToCart(9)">  Add to Cart
+</button>
+
+</div>
+
+<!-- SHAMPOO + GEL -->
+<div class="product-card combo">
+  <span class="wishlist-heart"
+onclick="toggleWishlist('Shampoo + Gel Combo', 1099, this)">♡</span>
+
+  <img src="img/shampoo-gel.jpg" alt="Shampoo Gel Combo">
+  <h3>Shampoo + Gel Combo</h3>
+  <p class="price">
+    <span class="mrp">₹1800</span>
+    <span class="offer">₹1099</span>
+  </p>
+<button onclick="secureAddToCart(10)">  Add to Cart
+</button>
+
+</div>
+
+  </div>
+</section>
+
+<!-- BRAND VIDEOS SECTION -->
+<section id="brand-videos" class="brand-videos">
+  <h2 class="section-title">Our Brand in Action 🎥</h2>
+  <p class="section-subtitle">
+    Watch how Keshthara brings Ayurvedic hair care to life
+  </p>
+
+  <div class="video-grid">
+
+    <div class="video-card">
+      <video controls preload="metadata">
+  <source src="videos/ad1.mp4" type="video/mp4">
+</video>
+
+      <h4>Pure Ayurvedic Hair Oil</h4>
+      <p>Traditional herbs for strong & healthy hair</p>
+    </div>
+
+    <div class="video-card">
+       <video controls preload="metadata">
+  <source src="videos/ad2.mp4" type="video/mp4">
+</video>
+      <h4>Almond Shampoo Care</h4>
+      <p>Gentle cleansing with natural ingredients</p>
+    </div>
+
+    <div class="video-card">
+       <video controls preload="metadata">
+  <source src="videos/ad3.mp4" type="video/mp4">
+</video>
+      <h4>Tradition you can trust for healthy  hair</h4>
+      <p>Oil + Gel + Shampoo for total nourishment</p>
+    </div>
+    <div class="video-card">
+       <video controls preload="metadata">
+  <source src="videos/ad4.mp4" type="video/mp4">
+</video>
+      <h4>Pure Ayurvedic Hair Oil</h4>
+      <p>Traditional herbs for strong & healthy hair</p>
+    </div>
+
+    <div class="video-card">
+       <video controls preload="metadata">
+  <source src="videos/ad5.mp4" type="video/mp4">
+</video>
+      <h4>Clean ingredients.Honest result</h4>
+      <p>Gentle cleansing with natural ingredients</p>
+    </div>
+
+    <div class="video-card">
+     <video controls preload="metadata">
+  <source src="videos/ad6.mp4" type="video/mp4">
+</video>
+      <h4>Complete Hair Care Combo</h4>
+      <p>Oil + Gel + Shampoo for total nourishment</p>
+    </div>
+    <div class="video-card">
+       <video controls preload="metadata">
+  <source src="videos/ad7.mp4" type="video/mp4">
+</video>
+      <h4>Pure Ayurvedic Hair Oil</h4>
+      <p>Traditional herbs for strong & healthy hair</p>
+    </div>
+
+    <div class="video-card">
+       <video controls preload="metadata">
+  <source src="videos/ad8.mp4" type="video/mp4">
+</video>
+      <h4>Almond Shampoo Care</h4>
+      <p>Gentle cleansing with natural ingredients</p>
+    </div>
+
+    <div class="video-card">
+       <video controls preload="metadata">
+  <source src="videos/ad9.mp4" type="video/mp4">
+</video>
+      <h4>Complete Hair Care Combo</h4>
+      <p>Oil + Gel + Shampoo for total nourishment</p>
+    </div>
+    <div class="video-card">
+       <video controls preload="metadata">
+  <source src="videos/ad10.mp4" type="video/mp4">
+</video>
+      <h4>Pure Ayurvedic Hair Oil</h4>
+      <p>Traditional herbs for strong & healthy hair</p>
+    </div>
+
+    <div class="video-card">
+       <video controls preload="metadata">
+  <source src="videos/ad11.mp4" type="video/mp4">
+</video>
+      <h4>Almond Shampoo Care</h4>
+      <p>Gentle cleansing with natural ingredients</p>
+    </div>
+
+    <div class="video-card">
+       <video controls preload="metadata">
+  <source src="videos/ad12.mp4" type="video/mp4">
+</video>
+      <h4>Complete Hair Care Combo</h4>
+      <p>Oil + Gel + Shampoo for total nourishment</p>
+    </div>
+
+
+
+  </div>
+</section>
+
+
+<!-- HAIR TEST POPUP -->
+<div id="hairTestModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeHairTest()">&times;</span>
+    <h2>Take the Hair Test</h2>
+
+    <label>What is your main hair concern?</label>
+    <select id="concern">
+      <option value="">Select</option>
+      <option value="hairfall">Hair Fall</option>
+      <option value="dandruff">Dandruff</option>
+      <option value="growth">Hair Growth</option>
+    </select>
+
+    <label>How often do you oil your hair?</label>
+    <select id="oilFrequency">
+      <option value="">Select</option>
+      <option value="weekly">Once a week</option>
+      <option value="twice">Twice a week</option>
+      <option value="rare">Rarely</option>
+    </select>
+
+    <label>Your age group</label>
+    <select id="age">
+      <option value="">Select</option>
+      <option value="18-25">18–25</option>
+      <option value="26-35">26–35</option>
+      <option value="36+">36+</option>
+    </select>
+
+    <button onclick="submitHairTest()">See Recommendation</button>
+
+    <p id="result" class="result"></p>
+  </div>
+</div>
+
+<div id="authPopup" class="auth-popup">
+  <div class="auth-box">
+    <span class="close-btn" onclick="closeAuth()">×</span>
+
+    <div class="auth-tabs">
+      <button id="loginTab" class="active" onclick="showLogin()">Login</button>
+      <button id="registerTab" onclick="showRegister()">Register</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="loginForm" class="auth-form">
+  <form id="loginFormInner">
+    <input type="email" id="loginEmail" placeholder="Email" required />
+    <input type="password" id="loginPassword" placeholder="Password" required />
+    <button type="button" class="auth-btn" onclick="loginUser()">Login</button>
+  </form>
+</div>
+
+
+    <!-- REGISTER FORM -->
+    <div id="registerForm" class="auth-form hidden">
+
+      <input type="text" id="regFirstName" placeholder="First Name" />
+
+      <input type="text" id="regLastName" placeholder="Last Name" />
+
+      <input type="email" id="regEmail" placeholder="Email" />
+      <small class="error" id="emailError"></small>
+
+      <input type="tel" id="regPhone" placeholder="Phone Number" />
+      <small class="error" id="phoneError"></small>
+
+      <input type="password" id="regPassword" placeholder="Password" />
+      <small class="error" id="passwordError"></small>
+
+      <input type="password" id="regConfirmPassword" placeholder="Confirm Password" />
+      <small class="error" id="confirmPasswordError"></small>
+
+      <button class="auth-btn" onclick="registerUser()">Register</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- CART POPUP -->
+<div id="cartPopup" class="cart-popup">
+  <div class="cart-box">
+    
+    <span class="close-cart" onclick="closeCart()">×</span>
+    <h3>Your Cart</h3>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-summary">
+      <strong>Total: ₹<span id="cartTotal">0</span></strong>
+    </div>
+
+   <button class="checkout-btn" onclick="openCheckout()">
+  Proceed to Checkout
+</button>
+  </div>
+</div>
+
+
+
+
+<!-- CHECKOUT POPUP -->
+<div id="checkoutPopup" class="checkout-popup">
+  <div class="checkout-box">
+    <span class="close-cart" onclick="closeCheckout()">×</span>
+
+    <h3>Shipping Details</h3>
+
+    <form id="checkoutForm">
+
+      <input type="text" placeholder="Full Name" required>
+
+      <input type="text" placeholder="Country" value="India" required>
+
+      <input type="text" placeholder="Apartment / Flat (Optional)">
+
+      <input type="text" placeholder="City" required>
+
+      <textarea placeholder="Full Address" required></textarea>
+
+      <input type="text" placeholder="State" required>
+
+      <input type="text" placeholder="Pincode" required>
+
+      <input type="tel"placeholder="Phone Number"required pattern="[0-9]{10}"maxlength="10"oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+
+
+      <input type="tel" placeholder="Alternate Mobile Number" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+
+
+      <select id="shippingMethod" required onchange="updateShipping()">
+  <option value="">Select Shipping Method</option>
+  <option value="standard">Standard Delivery (3–5 days) – Free</option>
+  <option value="express">Express Delivery (1–2 days) – ₹40</option>
+</select>
+
+
+
+      <div class="order-summary">
+  <p>Subtotal: ₹<span id="checkoutSubtotal">0</span></p>
+  <p>Shipping: ₹<span id="shippingCharge">0</span></p>
+  <strong>Total Amount: ₹<span id="checkoutTotal">0</span></strong>
+</div>
+
+ <button
+  type="button"
+  class="checkout-btn"
+  id="placeOrderBtn"
+  disabled
+  onclick="placeOrder()"
+>
+  Place Order
+</button>
+
+
+
+    </form>
+  </div>
+</div>
+<!-- ORDER CONFIRMATION POPUP -->
+<div id="thankYouPopup" class="thankyou-popup">
+  <div class="thankyou-box">
+    <h2>Thank You for Your Order! 🎉</h2>
+    <p>Your order has been placed successfully.</p>
+
+    <p class="order-note">
+      Our team will contact you shortly for confirmation.
+    </p>
+
+    <div class="order-total">
+      <strong>Total Paid: ₹<span id="finalAmount">0</span></strong>
+    </div>
+
+    <button onclick="closeThankYou()">Continue Shopping</button>
+  </div>
+</div>
+<section class="faq-section">
+  <h2 class="faq-title">FAQs</h2>
+
+  <div class="faq-item">
+    <button class="faq-question">
+      Who should use Keshthara Hair Oil?
+      <span>+</span>
+    </button>
+    <div class="faq-answer">
+      <p>
+        Anyone facing hair fall, dandruff, dryness, or slow hair growth can use
+        Keshthara Ayurvedic Hair Oil.
+      </p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">
+      How long should I keep the hair oil before washing?
+      <span>+</span>
+    </button>
+    <div class="faq-answer">
+      <p>
+        For best results, keep the oil for at least 1–2 hours or overnight
+        before washing.
+      </p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">
+      How should I apply the products?
+      <span>+</span>
+    </button>
+    <div class="faq-answer">
+      <p>
+        Apply gently on scalp, massage for 5–10 minutes, and use regularly
+        2–3 times a week.
+      </p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">
+      Are the ingredients 100% Ayurvedic?
+      <span>+</span>
+    </button>
+    <div class="faq-answer">
+      <p>
+        Yes. Our products are made using natural Ayurvedic herbs without
+        harmful chemicals.
+      </p>
+    </div>
+  </div>
+</section>
+<!-- CUSTOMER REVIEWS SECTION -->
+<section id="reviews" class="reviews-section">
+
+  <h2 class="section-title">Customer Reviews</h2>
+
+  <!-- REVIEW SUMMARY -->
+  <div class="review-summary">
+    <div class="rating-box">
+      <h3>4.8 ★</h3>
+      <p>Based on 120+ reviews</p>
+    </div>
+
+    <button class="write-review-btn" onclick="openReviewPopup()">
+      Write a Review
+    </button>
+  </div>
+
+  <!-- REVIEWS LIST -->
+  <div class="reviews-grid">
+
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">
+        Very effective hair oil. Hair fall reduced within 3 weeks.
+        Smell is natural and soothing.
+      </p>
+      <span class="review-author">— Priya, Chennai</span>
+    </div>
+
+    <div class="review-card">
+      <div class="stars">★★★★☆</div>
+      <p class="review-text">
+        Gel texture is good and non-sticky. Works well for styling.
+      </p>
+      <span class="review-author">— Arun, Coimbatore</span>
+    </div>
+
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">
+        Shampoo and oil combo is worth the price.
+        My scalp feels healthier now.
+      </p>
+      <span class="review-author">— Meena, Madurai</span>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-container">
+
+    <!-- BRAND -->
+    <div class="footer-col">
+      <h3>SRYSH Keshthara Hair Care</h3>
+      <p>
+        Premium Ayurvedic solutions for healthy,
+        strong and naturally beautiful hair.
+      </p>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <div class="footer-contact-row">
+  <span class="icon">📞</span>
+  <a href="tel:+919884732222">+91 9884732222</a>
+</div>
+
+<div class="footer-contact-row">
+  <span class="icon">📧</span>
+  <a href="mailto:keshtharahaircare@gmail.com">
+    keshtharahaircare@gmail.com
+  </a>
+</div>
+
+      <p>📍 Tamil Nadu, India</p>
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#best-products">Shop</a>
+      <a href="blogs/products-blog.html">Blog</a>
+      <a href="#brand-videos">Media</a>
+    </div>
+
+    <!-- SOCIAL -->
+   <div class="social-links">
+    <h4 >Social Links</h4>
+  <a href="https://www.instagram.com/keshtharahaircare/" target="_blank">
+    <i class="fab fa-instagram"></i>
+  </a>
+  <a href="https://www.facebook.com/profile.php?id=61585263387555" target="_blank">
+    <i class="fab fa-facebook-f"></i>
+  </a>
+  <a href="https://youtube.com" target="_blank">
+    <i class="fab fa-youtube"></i>
+  </a>
+</div>
+
+
+  </div>
+
+  <div class="footer-bottom">
+    © 2025 SRYSH Keshthara Hair Care. All rights reserved.
+  </div>
+</footer>
+<!-- WRITE REVIEW POPUP -->
+<div id="reviewPopup" class="auth-popup">
+  <div class="auth-box">
+    <span class="close-btn" onclick="closeReviewPopup()">×</span>
+
+    <h3 style="margin-bottom:15px;color:#1b5e20;">Write a Review</h3>
+
+    <input type="text" placeholder="Your Name" required>
+    <textarea placeholder="Your Review" rows="4" required></textarea>
+
+    <select>
+      <option value="">Rating</option>
+      <option>★★★★★</option>
+      <option>★★★★☆</option>
+      <option>★★★☆☆</option>
+      <option>★★☆☆☆</option>
+      <option>★☆☆☆☆</option>
+    </select>
+
+    <button class="auth-btn" onclick="submitReview()">
+      Submit Review
+    </button>
+  </div>
+</div>
+
+<!-- WISHLIST POPUP -->
+<div id="wishlistPopup" class="cart-popup">
+  <div class="cart-box">
+    <span class="close-cart" onclick="closeWishlist()">×</span>
+    <h3>Your Wishlist</h3>
+
+    <div id="wishlistItems"></div>
+
+    <p id="emptyWishlist" style="text-align:center;color:#777;">
+      Your wishlist is empty ❤️
+    </p>
+  </div>
+</div>
+<!-- MY ORDERS POPUP -->
+<div id="ordersPopup" class="cart-popup">
+  <div class="cart-box">
+    <span class="close-cart" onclick="closeOrders()">×</span>
+    <h3>My Orders</h3>
+
+    <div id="ordersList"></div>
+
+    <p id="emptyOrders" style="text-align:center;color:#777;display:none;">
+      You have no orders yet 📦
+    </p>
+  </div>
+</div>
+
+
+<script src="js/main.js"></script>
+</body>
+</html>
